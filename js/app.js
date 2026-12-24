@@ -1,0 +1,49 @@
+const { createApp, ref, reactive, computed } = Vue;
+
+createApp({
+  setup() {
+    const pages = { handbook:'員工手冊', injury:'傷勢處置教學', staff:'員工名冊' };
+    const read = () => (Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'handbook');
+    const page = ref(read());
+    addEventListener('hashchange', () => { page.value = read(); scrollTo(0, 0); });
+
+    const openUrl = ref(''), docUrl = ref(''), password = ref(''), error = ref(''), busy = ref(false);
+    const bytes = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+    const unlock = async () => {
+      if (busy.value) return;
+      busy.value = true; error.value = '';
+      try {
+        const { salt, iv, data } = CONFIG.handbook;
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password.value), 'PBKDF2', false, ['deriveKey']);
+        const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:bytes(salt), iterations:310000, hash:'SHA-256' },
+          base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+        const url = new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:bytes(iv) }, key, bytes(data)));
+        const id = url.match(/\/document\/d\/(?!e\/)([\w-]+)/);
+        openUrl.value = url;
+        docUrl.value = id ? `https://docs.google.com/document/d/${id[1]}/preview` : url;
+        password.value = '';
+      } catch (e) {
+        error.value = '密碼錯誤，或網站不是用 https 開啟。';
+      }
+      busy.value = false;
+    };
+    const lock = () => { docUrl.value = openUrl.value = ''; };
+
+    const current = ref(INJURIES[0]);
+    const total = computed(() => current.value.items.reduce((sum, k) => sum + ITEMS[k][1], 0));
+
+    const embed = url => {
+      const m = url.match(/(?:youtu\.be\/|[?&]v=|embed\/|live\/|shorts\/)([\w-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : url;
+    };
+
+    const q = ref('');
+    const flipped = reactive({});
+    const staff = STAFF.map((s, i) => ({ ...s, id: i }));
+    const filtered = computed(() => staff.filter(s =>
+      (s.name + s.title + s.streamer).toLowerCase().includes(q.value.toLowerCase())));
+
+    return { pages, page, docUrl, openUrl, password, error, busy, unlock, lock, items: ITEMS, injuries: INJURIES,
+             current, total, embed, q, flipped, filtered };
+  }
+}).mount('#app');

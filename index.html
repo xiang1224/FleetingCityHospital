@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>聖母醫院｜院內網站</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" v-cloak>
+  <header>
+    <a class="brand" href="#handbook"><span class="cross" aria-hidden="true"></span>聖母醫院<small>院內網站</small></a>
+    <nav>
+      <a v-for="(label,key) in pages" :key="key" :href="'#'+key" :class="{on:page===key}">{{ label }}</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>{{ pages[page] }}</h1>
+
+    <section v-if="page==='handbook'">
+      <template v-if="docUrl">
+        <p><a :href="openUrl" target="_blank" rel="noopener">在 Google 文件開啟</a>　<button @click="lock">上鎖</button></p>
+        <iframe class="doc" :src="docUrl" title="員工手冊"></iframe>
+      </template>
+      <div v-else class="empty">
+        <p>員工手冊僅限院內人員，請輸入密碼。</p>
+        <input v-model="password" type="password" aria-label="手冊密碼" @keyup.enter="unlock">
+        <button :disabled="busy" @click="unlock">{{ busy ? '解鎖中…' : '解鎖' }}</button>
+        <p role="alert">{{ error }}</p>
+      </div>
+    </section>
+
+    <section v-if="page==='injury'">
+      <div class="order" role="note">
+        <strong>處置順序提醒：每位傷患都照這個順序檢查</strong>
+        <ol>
+          <li><b>1. 止血</b>有出血先處理：繃帶、止血帶、骨盆固定帶</li>
+          <li><b>2. 除顫</b>心臟驟停時使用電擊器</li>
+          <li><b>3. 其餘處置</b>依傷勢完成縫合、固定、給藥等</li>
+        </ol>
+      </div>
+      <div class="order" role="note">
+        <strong>院內／院外處置規定</strong>
+        <p><b>院外可處置：僅限除顫、止血、燒燙傷降溫。</b><br>其餘處置一律送回院內進行。</p>
+      </div>
+      <div class="tabs">
+        <button v-for="x in injuries" :key="x.name" :class="{on:current===x}" :aria-pressed="current===x" @click="current=x">{{ x.name }}</button>
+      </div>
+      <article class="chart">
+        <h2>{{ current.name }}</h2>
+        <p v-if="current.note" class="note">{{ current.note }}</p>
+        <h3>{{ current.first || '所需物資' }}</h3>
+        <div class="needs">
+          <figure v-for="id in current.items" :key="id">
+            <img :src="'images/items/'+id+'.png'" :alt="items[id][0]">
+            <figcaption>{{ items[id][0] }}<b>${{ items[id][1] }}</b></figcaption>
+          </figure>
+        </div>
+        <p v-if="!current.results" class="total">物資合計 ${{ total }}（每項 1 份）</p>
+        <template v-else>
+          <template v-if="current.xray">
+            <h3>第二步：照 X 光</h3>
+            <h3>第三步：依結果處置</h3>
+          </template>
+          <div class="results">
+            <div v-for="r in current.results" :key="r.name">
+              <h4>{{ r.name }}</h4>
+              <p v-if="r.note">{{ r.note }}</p>
+              <div class="needs">
+                <figure v-for="k in r.items" :key="k">
+                  <img :src="'images/items/'+k+'.png'" :alt="items[k][0]">
+                  <figcaption>{{ items[k][0] }}<b>${{ items[k][1] }}</b></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </template>
+        <h3>教學影片</h3>
+        <div class="video">
+          <iframe v-if="current.video" :src="embed(current.video)" :key="current.video" title="教學影片" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <span v-else>影片預留位置<br>在 js/data.js 填入這個傷勢的 YouTube 連結</span>
+        </div>
+        <p v-if="current.video"><a :href="current.video" target="_blank" rel="noopener">在 YouTube 觀看</a></p>
+      </article>
+      <details>
+        <summary>全部物資圖鑑（21 件）</summary>
+        <div class="needs all">
+          <figure v-for="(v,id) in items" :key="id">
+            <img :src="'images/items/'+id+'.png'" :alt="v[0]" loading="lazy">
+            <figcaption>{{ v[0] }}<b>${{ v[1] }}</b></figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    <section v-if="page==='staff'">
+      <p>點一下卡片翻面，查看主播資訊。</p>
+      <input v-model.trim="q" type="search" placeholder="搜尋角色、主播或職稱" aria-label="搜尋員工">
+      <div class="roster">
+        <div v-for="s in filtered" :key="s.id" class="card" :class="{flip:flipped[s.id]}" @click="flipped[s.id]=!flipped[s.id]">
+          <div class="inner">
+            <div class="face" :inert="flipped[s.id]">
+              <img v-if="s.photo" :src="s.photo" :alt="s.name"><div v-else class="ph">角色照片</div>
+              <strong>{{ s.name }}</strong><span>{{ s.title }}</span>
+              <button @click.stop="flipped[s.id]=true">看主播</button>
+            </div>
+            <div class="face back" :inert="!flipped[s.id]">
+              <img v-if="s.streamerPhoto" :src="s.streamerPhoto" :alt="s.streamer"><div v-else class="ph">主播照片</div>
+              <strong>{{ s.streamer }}</strong>
+              <a v-if="s.live" :href="s.live" target="_blank" rel="noopener" @click.stop>前往實況</a><span v-else>尚未提供實況連結</span>
+              <button @click.stop="flipped[s.id]=false">翻回角色</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-if="!filtered.length" class="empty">找不到符合的員工，請換個關鍵字。</div>
+    </section>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
