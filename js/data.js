@@ -35,8 +35,20 @@ const INJURIES = [
 
 // 照片放在 images/staff/，欄位填 'images/staff/檔名.jpg'
 const STAFF = [
-  { name: '林葯良', title: '院長', photo: 'images/staff/901-2.png', streamer: '梁良', streamerPhoto: 'images/staff/901-1.png', live:'https://www.twitch.tv/liangxliang' },
-  { name: '黃曉翔', title: '副院長', photo: '', streamer: '主播名稱 B', streamerPhoto: 'images/staff/920-1.png', live:'https://www.twitch.tv/capricornxiang' },
-  { name:'角色名稱 C', title:'醫師', photo:'', streamer:'主播名稱 C', streamerPhoto:'', live:'' },
-  { name:'角色名稱 D', title:'護理師', photo:'', streamer:'主播名稱 D', streamerPhoto:'', live:'' }
+  { name: '林葯良', title: '院長', photo: '', streamer: '梁良', streamerPhoto: '', live: '' },
+  { name: '黃曉翔', title: '副院長', photo: '', streamer: '小翔', streamerPhoto: 'images/staff/920-1.png', live: 'https://www.twitch.tv/capricornxiang' },
+  { name: '白宇玥', title: '主治醫師', photo: '', streamer: '杯玥', streamerPhoto: '', live: '' },
+  { name: '（角色名未填）', title: '主治醫師', photo: '', streamer: '奈離', streamerPhoto: '', live: '' },
+  { name: '林欣妮', title: '主治醫師', photo: '', streamer: '和澄欣倪', streamerPhoto: '', live: '' },
+  { name: '雪花奈', title: '主治醫師', photo: '', streamer: '雪奈', streamerPhoto: '', live: '' },
+  { name: '諾亞爾', title: '主治醫師', photo: '', streamer: '蓮諾', streamerPhoto: '', live: '' },
+  { name: '夏羽', title: '主治醫師', photo: '', streamer: '丸餃', streamerPhoto: '', live: '' },
+  { name: '露羽咪', title: '住院醫師', photo: '', streamer: '猫羽鳴咪', streamerPhoto: '', live: '' },
+  { name: '花丸丸', title: '住院醫師', photo: '', streamer: '花丸', streamerPhoto: '', live: '' },
+  { name: '符小苗', title: '住院醫師', photo: '', streamer: '福喵', streamerPhoto: '', live: '' },
+  { name: '辰星陳', title: '實習醫師', photo: '', streamer: '咩喜', streamerPhoto: '', live: '' },
+  { name: '颯堤·楓斯諾嵐', title: '實習醫師', photo: '', streamer: '颯颯嵐', streamerPhoto: '', live: '' },
+  { name: '捏噗/菲涅普', title: '實習醫師', photo: '', streamer: '捏噗', streamerPhoto: '', live: '' },
+  { name: '薄荷巧克力', title: '實習醫師', photo: '', streamer: '薄荷巧克力', streamerPhoto: '', live: '' },
+  { name: '彼彼幸', title: '實習醫師', photo: '', streamer: '彼岸幸', streamerPhoto: '', live: '' }
 ];
