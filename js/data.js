@@ -35,7 +35,7 @@ const INJURIES = [
 
 // 照片放在 images/staff/，欄位填 'images/staff/檔名.jpg'
 const STAFF = [
-  { name: '林葯良', title: '院長', photo: '', streamer:'梁良', streamerPhoto:'', live:'' },
+  { name: '林葯良', title: '院長', photo: 'images/staff/901-2.png', streamer: '梁良', streamerPhoto: 'images/staff/901-1.png', live:'https://www.twitch.tv/liangxliang' },
   { name: '黃曉翔', title: '副院長', photo: '', streamer: '主播名稱 B', streamerPhoto: 'images/staff/920-1.png', live:'https://www.twitch.tv/capricornxiang' },
   { name:'角色名稱 C', title:'醫師', photo:'', streamer:'主播名稱 C', streamerPhoto:'', live:'' },
   { name:'角色名稱 D', title:'護理師', photo:'', streamer:'主播名稱 D', streamerPhoto:'', live:'' }
