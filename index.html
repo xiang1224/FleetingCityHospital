@@ -11,14 +11,27 @@
 <body>
 <div id="app" v-cloak>
   <header>
-    <a class="brand" href="#handbook"><span class="cross" aria-hidden="true"></span>聖母醫院<small>院內網站</small></a>
+    <a class="brand" href="#home"><span class="cross" aria-hidden="true"></span>聖母醫院<small>院內網站</small></a>
     <nav>
       <a v-for="(label,key) in pages" :key="key" :href="'#'+key" :class="{on:page===key}">{{ label }}</a>
     </nav>
   </header>
 
   <main>
-    <h1>{{ pages[page] }}</h1>
+    <h1 v-if="page!=='home'">{{ pages[page] }}</h1>
+
+    <section v-if="page==='home'">
+      <div class="hero">
+        <p>浮生若夢 · FLEETING CITY</p>
+        <h1>聖母醫院</h1>
+        <p>一場浮生，一座城；生死交關，有我們在。</p>
+      </div>
+      <div class="entries">
+        <a href="#injury"><strong>傷勢處置教學</strong>處置順序、所需物資與教學影片</a>
+        <a href="#staff"><strong>員工名冊</strong>認識我們的醫護團隊</a>
+        <a href="#handbook"><strong>員工手冊</strong>院內人員專用，需輸入密碼</a>
+      </div>
+    </section>
 
     <section v-if="page==='handbook'">
       <template v-if="docUrl">

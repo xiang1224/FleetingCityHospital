@@ -2,8 +2,8 @@ const { createApp, ref, reactive, computed } = Vue;
 
 createApp({
   setup() {
-    const pages = { handbook:'員工手冊', injury:'傷勢處置教學', staff:'員工名冊' };
-    const read = () => (Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'handbook');
+    const pages = { home:'首頁', handbook:'員工手冊', injury:'傷勢處置教學', staff:'員工名冊' };
+    const read = () => (Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'home');
     const page = ref(read());
     addEventListener('hashchange', () => { page.value = read(); scrollTo(0, 0); });
 

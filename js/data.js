@@ -1,7 +1,8 @@
 // 平常只需要改這個檔案
 
 const CONFIG = {
-  handbook: { salt: 'ZMX/IqvGJoov4H7rc1FWpg==', iv: 'JNoYDbU2G4dtAAzc', data: 'mGN00c2kihRiiqTJ/ZZtBPBU+bWv/MiS0d50LkaO7dMBjuJLQErHXux/yRCs/5Bz3LN6C0MIyfz3Li+40MyCOybGctFtMkJIi0TUNnsxPsCcnV2mbN1xaYuOmGkkbL0NjYvFRwz35WCN1ql+otejcg==' }
+  // 加密後的員工手冊連結，請用「設定密碼工具.html」產生
+  handbook: { salt:'I5A19abORjBhtCjcQ/sqLQ==', iv:'6jViaOG5bezomMEW', data:'G2ocNqDdiGng4nr10AyJSwHYsEbUBw0EKU6ypjtYamt0hqSB37P3hPWTf7XurbXQi1wp3xaQUrBakgS4wnGRC95RTHoIS5MnIrpcTLduclhoAWIK69fj8n22uj5P0Llj+a00rH3rNWILBbARCPRoOA==' }
 };
 
 // 代號: [名稱, 價格]（代號同 images/items/ 的檔名）
