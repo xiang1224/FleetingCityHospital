@@ -92,11 +92,14 @@
           </div>
         </template>
         <h3>教學影片</h3>
-        <div class="video">
-          <iframe v-if="current.video" :src="embed(current.video)" :key="current.video" title="教學影片" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          <span v-else>影片預留位置<br>在 js/data.js 填入這個傷勢的 YouTube 連結</span>
+        <div v-for="v in current.videos || [{ label:'', url:current.video }]" :key="current.name+v.label">
+          <h4 v-if="v.label">{{ v.label }}</h4>
+          <div class="video">
+            <iframe v-if="v.url" :src="embed(v.url)" :title="v.label+'教學影片'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <span v-else>{{ v.label }}影片預留位置<br>在 js/data.js 填入 YouTube 連結</span>
+          </div>
+          <p v-if="v.url"><a :href="v.url" target="_blank" rel="noopener">在 YouTube 觀看</a></p>
         </div>
-        <p v-if="current.video"><a :href="current.video" target="_blank" rel="noopener">在 YouTube 觀看</a></p>
       </article>
       <details>
         <summary>全部物資圖鑑（21 件）</summary>

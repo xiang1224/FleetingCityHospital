@@ -1,8 +1,7 @@
 // 平常只需要改這個檔案
 
 const CONFIG = {
-  // 加密後的員工手冊連結，請用「設定密碼工具.html」產生
-  handbook: { salt:'I5A19abORjBhtCjcQ/sqLQ==', iv:'6jViaOG5bezomMEW', data:'G2ocNqDdiGng4nr10AyJSwHYsEbUBw0EKU6ypjtYamt0hqSB37P3hPWTf7XurbXQi1wp3xaQUrBakgS4wnGRC95RTHoIS5MnIrpcTLduclhoAWIK69fj8n22uj5P0Llj+a00rH3rNWILBbARCPRoOA==' }
+  handbook: { salt: 'zwuSTSbwGHQeDfKUnPs6Sg==', iv: 'ECtSTj941Ql2YCaq', data: 'o3e05TRaQITGYm6SLEbwAQD3JbG2TsoqXvrakrs9+j7b4MMr1tO+Vwa3ZfjGh9A5U47RocOZZ/qD7znJysuTI6OOvDTh7bkmpD6+/UVfpGtnzyAXKWq6bx+erA7VNS9pcP7pLzykQmTL14zF6Rk2eA==' }
 };
 
 // 代號: [名稱, 價格]（代號同 images/items/ 的檔名）
@@ -17,24 +16,27 @@ const ITEMS = {
 
 // video 填 YouTube 連結
 const INJURIES = [
-  { name:'挫傷', items:['icepack','painkiller'], note:'僅限院內處置。', video:'' },
-  { name:'疑似骨折', first:'第一步：上夾板', xray:true, items:['splint'], note:'僅限院內處置。先上夾板，再照 X 光確認是骨折還是挫傷。', video:'',
+  { name: '挫傷', items: ['icepack', 'painkiller'], note: '僅限院內處置。', video:'https://youtu.be/2f5k3zaR0Ls' },
+  {
+    name: '疑似骨折', first: '第一步：上夾板', xray: true, items: ['splint'], note: '僅限院內處置。先上夾板，再照 X 光確認是骨折還是挫傷。', video:'https://youtu.be/4RRFZ2f9HsI',
     results:[ { name:'確認為挫傷', items:['painkiller','icepack'] },
               { name:'確認為骨折', items:['splint','painkiller'], note:'夾板即第一步已上的夾板。' } ] },
-  { name:'燒燙傷', items:['saline','burn'], note:'院外僅可降溫，其餘（含敷料）須在院內處置。', video:'' },
-  { name:'撕裂傷', items:['bandage','suture'], note:'院外僅可止血，縫合須在院內處置。', video:'' },
-  { name:'槍傷', items:['bandage','tourniquet'], note:'院外僅可止血，手術須在院內進行。', video:'',
+  { name:'燒燙傷', items:['saline','burn'], note:'院外僅可降溫，其餘（含敷料）須在院內處置。', 
+    videos: [{ label: '現場處置', url:'https://youtu.be/naGAcidpLrc' },
+      { label: '手術處置', url:'https://youtu.be/b5UxRO5kGRg' } ] },
+  { name: '撕裂傷', items: ['bandage', 'suture'], note: '院外僅可止血，縫合須在院內處置。', video:'https://youtu.be/_885JHyteeM' },
+  {
+    name: '槍傷', items: ['bandage', 'tourniquet'], note: '院外僅可止血，手術須在院內進行。', video:'https://youtu.be/lCs6khfpPus',
     first:'第一步：現場止血（院外可處置）',
     results:[ { name:'第二步：手術（僅限院內）', items:['bandage','firstaid'] } ] },
-  { name:'內傷（胸部）', items:['io','saline'], note:'危重傷勢。僅限院內處置。', video:'' },
-  { name:'內傷（腹部）', items:['io','pelvic','saline'], note:'危重傷勢。僅限院內處置。', video:'' },
-  { name:'溺水未遂', items:['oxygen'], note:'僅限院內處置。', video:'' }
+  { name: '內傷（腹部）', items: ['io', 'pelvic', 'saline'], note: '危重傷勢。僅限院內處置。', video:'https://youtu.be/NRyPv9GzeEs' },
+  { name: '溺水未遂', items: ['oxygen'], note: '僅限院內處置。', video:'https://youtu.be/Bam9Tbbhl8E' }
 ];
 
 // 照片放在 images/staff/，欄位填 'images/staff/檔名.jpg'
 const STAFF = [
-  { name:'角色名稱 A', title:'院長', photo:'', streamer:'主播名稱 A', streamerPhoto:'', live:'' },
-  { name:'角色名稱 B', title:'副院長', photo:'', streamer:'主播名稱 B', streamerPhoto:'', live:'' },
+  { name: '林葯良', title: '院長', photo: '', streamer:'梁良', streamerPhoto:'', live:'' },
+  { name: '黃曉翔', title: '副院長', photo: '', streamer: '主播名稱 B', streamerPhoto: 'images/staff/920-1.png', live:'https://www.twitch.tv/capricornxiang' },
   { name:'角色名稱 C', title:'醫師', photo:'', streamer:'主播名稱 C', streamerPhoto:'', live:'' },
   { name:'角色名稱 D', title:'護理師', photo:'', streamer:'主播名稱 D', streamerPhoto:'', live:'' }
 ];

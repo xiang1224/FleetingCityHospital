@@ -12,6 +12,7 @@ createApp({
     const unlock = async () => {
       if (busy.value) return;
       busy.value = true; error.value = '';
+      if (!window.crypto?.subtle) { error.value = '目前的網址無法解密，請用 https 網址開啟。'; busy.value = false; return; }
       try {
         const { salt, iv, data } = CONFIG.handbook;
         const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password.value), 'PBKDF2', false, ['deriveKey']);
@@ -23,7 +24,7 @@ createApp({
         docUrl.value = id ? `https://docs.google.com/document/d/${id[1]}/preview` : url;
         password.value = '';
       } catch (e) {
-        error.value = '密碼錯誤，或網站不是用 https 開啟。';
+        error.value = '密碼錯誤。';
       }
       busy.value = false;
     };
