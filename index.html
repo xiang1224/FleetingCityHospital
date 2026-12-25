@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>聖母醫院｜院內網站</title>
+<title>聖母醫院｜官方網站</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="app" v-cloak>
   <header>
-    <a class="brand" href="#home"><span class="cross" aria-hidden="true"></span>聖母醫院<small>院內網站</small></a>
+    <a class="brand" href="#home"><span class="cross" aria-hidden="true"></span>聖母醫院</a>
     <nav>
       <a v-for="(label,key) in pages" :key="key" :href="'#'+key" :class="{on:page===key}">{{ label }}</a>
     </nav>
