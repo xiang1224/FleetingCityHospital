@@ -16,39 +16,54 @@ const ITEMS = {
 
 // video 填 YouTube 連結
 const INJURIES = [
-  { name: '挫傷', items: ['icepack', 'painkiller'], note: '僅限院內處置。', video:'https://youtu.be/2f5k3zaR0Ls' },
+  { name: '挫傷', items: ['icepack', 'painkiller'], note: '僅限院內處置。', video: 'https://youtu.be/2f5k3zaR0Ls' },
   {
-    name: '疑似骨折', first: '第一步：上夾板', xray: true, items: ['splint'], note: '僅限院內處置。先上夾板，再照 X 光確認是骨折還是挫傷。', video:'https://youtu.be/4RRFZ2f9HsI',
-    results:[ { name:'確認為挫傷', items:['painkiller','icepack'] },
-              { name:'確認為骨折', items:['splint','painkiller'], note:'夾板即第一步已上的夾板。' } ] },
-  { name:'燒燙傷', items:['saline','burn'], note:'院外僅可降溫，其餘（含敷料）須在院內處置。', 
-    videos: [{ label: '現場處置', url:'https://youtu.be/naGAcidpLrc' },
-      { label: '手術處置', url:'https://youtu.be/b5UxRO5kGRg' } ] },
-  { name: '撕裂傷', items: ['bandage', 'suture'], note: '院外僅可止血，縫合須在院內處置。', video:'https://youtu.be/_885JHyteeM' },
+    name: '疑似骨折', first: '第一步：上夾板', xray: true, items: ['splint'], note: '僅限院內處置。先上夾板，再照 X 光確認是骨折還是挫傷。', video: 'https://youtu.be/4RRFZ2f9HsI',
+    results: [{ name: '確認為挫傷', items: ['painkiller', 'icepack'] },
+    { name: '確認為骨折', items: ['splint', 'painkiller'], note: '夾板即第一步已上的夾板。' }]
+  },
   {
-    name: '槍傷', items: ['bandage', 'tourniquet'], note: '院外僅可止血，手術須在院內進行。', video:'https://youtu.be/lCs6khfpPus',
-    first:'第一步：現場止血（院外可處置）',
-    results:[ { name:'第二步：手術（僅限院內）', items:['bandage','firstaid'] } ] },
-  { name: '內傷（腹部）', items: ['io', 'pelvic', 'saline'], note: '危重傷勢。僅限院內處置。', video:'https://youtu.be/NRyPv9GzeEs' },
-  { name: '溺水未遂', items: ['oxygen'], note: '僅限院內處置。', video:'https://youtu.be/Bam9Tbbhl8E' }
+    name: '燒燙傷', items: ['saline', 'burn'], note: '院外僅可降溫，其餘（含敷料）須在院內處置。',
+    videos: [{ label: '現場處置', url: 'https://youtu.be/naGAcidpLrc' },
+    { label: '手術處置', url: 'https://youtu.be/b5UxRO5kGRg' }]
+  },
+  { name: '撕裂傷', items: ['bandage', 'suture'], note: '院外僅可止血，縫合須在院內處置。', video: 'https://youtu.be/_885JHyteeM' },
+  {
+    name: '槍傷', items: ['bandage', 'tourniquet'], note: '院外僅可止血，手術須在院內進行。', video: 'https://youtu.be/lCs6khfpPus',
+    first: '第一步：現場止血（院外可處置）',
+    results: [{ name: '第二步：手術（僅限院內）', items: ['bandage', 'firstaid'] }]
+  },
+  { name: '內傷（腹部）', items: ['io', 'pelvic', 'saline'], note: '危重傷勢。僅限院內處置。', video: 'https://youtu.be/NRyPv9GzeEs' },
+  { name: '溺水未遂', items: ['oxygen'], note: '僅限院內處置。', video: 'https://youtu.be/Bam9Tbbhl8E' }
 ];
 
 // 照片放在 images/staff/，欄位填 'images/staff/檔名.jpg'
 const STAFF = [
-  { name: '林葯良', title: '院長', photo: '', streamer: '梁良', streamerPhoto: '', live: '' },
-  { name: '黃曉翔', title: '副院長', photo: '', streamer: '小翔', streamerPhoto: 'images/staff/920-1.png', live: 'https://www.twitch.tv/capricornxiang' },
-  { name: '白宇玥', title: '主治醫師', photo: '', streamer: '杯玥', streamerPhoto: '', live: '' },
-  { name: '（角色名未填）', title: '主治醫師', photo: '', streamer: '奈離', streamerPhoto: '', live: '' },
-  { name: '林欣妮', title: '主治醫師', photo: '', streamer: '和澄欣倪', streamerPhoto: '', live: '' },
-  { name: '雪花奈', title: '主治醫師', photo: '', streamer: '雪奈', streamerPhoto: '', live: '' },
-  { name: '諾亞爾', title: '主治醫師', photo: '', streamer: '蓮諾', streamerPhoto: '', live: '' },
-  { name: '夏羽', title: '主治醫師', photo: '', streamer: '丸餃', streamerPhoto: '', live: '' },
-  { name: '露羽咪', title: '住院醫師', photo: '', streamer: '猫羽鳴咪', streamerPhoto: '', live: '' },
-  { name: '花丸丸', title: '住院醫師', photo: '', streamer: '花丸', streamerPhoto: '', live: '' },
-  { name: '符小苗', title: '住院醫師', photo: '', streamer: '福喵', streamerPhoto: '', live: '' },
-  { name: '辰星陳', title: '實習醫師', photo: '', streamer: '咩喜', streamerPhoto: '', live: '' },
-  { name: '颯堤·楓斯諾嵐', title: '實習醫師', photo: '', streamer: '颯颯嵐', streamerPhoto: '', live: '' },
-  { name: '捏噗/菲涅普', title: '實習醫師', photo: '', streamer: '捏噗', streamerPhoto: '', live: '' },
-  { name: '薄荷巧克力', title: '實習醫師', photo: '', streamer: '薄荷巧克力', streamerPhoto: '', live: '' },
-  { name: '彼彼幸', title: '實習醫師', photo: '', streamer: '彼岸幸', streamerPhoto: '', live: '' }
+  { name: '林葯良', title: '院長', photo: 'images/staff/901-2.png', streamer: '梁良', streamerPhoto: 'images/staff/901-1.png', live:'https://www.twitch.tv/liangxliang' },
+  { name:'黃曉翔', title:'副院長', photo:'', streamer:'小翔', streamerPhoto:'images/staff/920-1.png', live:'https://www.twitch.tv/capricornxiang' },
+  { name:'白宇玥', title:'主治醫師', photo:'', streamer:'杯玥', streamerPhoto:'', live:'' },
+  { name:'（角色名未填）', title:'主治醫師', photo:'', streamer:'奈離', streamerPhoto:'', live:'' },
+  { name:'林欣妮', title:'主治醫師', photo:'', streamer:'和澄欣倪', streamerPhoto:'', live:'' },
+  { name:'雪花奈', title:'主治醫師', photo:'', streamer:'雪奈', streamerPhoto:'', live:'' },
+  { name:'諾亞爾', title:'主治醫師', photo:'', streamer:'蓮諾', streamerPhoto:'', live:'' },
+  { name:'夏羽', title:'主治醫師', photo:'', streamer:'丸餃', streamerPhoto:'', live:'' },
+  { name:'露羽咪', title:'住院醫師', photo:'', streamer:'猫羽鳴咪', streamerPhoto:'', live:'' },
+  { name:'花丸丸', title:'住院醫師', photo:'', streamer:'花丸', streamerPhoto:'', live:'' },
+  { name:'符小苗', title:'住院醫師', photo:'', streamer:'福喵', streamerPhoto:'', live:'' },
+  { name:'辰星陳', title:'實習醫師', photo:'', streamer:'咩喜', streamerPhoto:'', live:'' },
+  { name:'颯堤·楓斯諾嵐', title:'實習醫師', photo:'', streamer:'颯颯嵐', streamerPhoto:'', live:'' },
+  { name:'捏噗/菲涅普', title:'實習醫師', photo:'', streamer:'捏噗', streamerPhoto:'', live:'' },
+  { name:'薄荷巧克力', title:'實習醫師', photo:'', streamer:'薄荷巧克力', streamerPhoto:'', live:'' },
+  { name:'彼彼幸', title:'實習醫師', photo:'', streamer:'彼岸幸', streamerPhoto:'', live:'' }
 ];
+
+// 救護車與擔架教學
+const AMBULANCE = {
+  spots:[ ['取車點','pickup'], ['還車點','return'] ],
+  keys:[ ['E','切換警鈴模式','第一下：開燈響鈴／第二下：開燈不響鈴／第三下：關燈關鈴'],
+         ['B','載具安全帶','繫上／解開安全帶'], ['U','載具車鎖','上鎖／解鎖車門'], ['G','引擎熄火','啟動／關閉引擎'] ],
+  steps:[ 'ALT 看車廂可拉動擔架並取出', 'ALT 看擔架可將擔架展開', 'ALT 看擔架可推行擔架', '按 E 可停止推行',
+          'ALT 看擔架可折疊擔架', 'ALT 看患者可以將患者放上擔架', 'ALT 看折疊擔架，選擇收納擔架，可將患者連同擔架一起送上車', 'ALT 看車廂可取出帶著患者的擔架' ],
+  // url 填 YouTube 連結
+  videos: [{ label: '救護車操作', url: 'https://youtu.be/HNN-mvvRFjA' }, { label: '擔架操作', url:'https://youtu.be/6ARyfS2tJu8' } ]
+};

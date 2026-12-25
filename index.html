@@ -21,14 +21,28 @@
     <h1 v-if="page!=='home'">{{ pages[page] }}</h1>
 
     <section v-if="page==='home'">
-      <div class="hero">
-        <p>浮生若夢 · FLEETING CITY</p>
-        <h1>聖母醫院</h1>
-        <p>一場浮生，一座城；生死交關，有我們在。</p>
+      <div class="hero-split">
+        <div class="hero-text">
+          <span class="cross" aria-hidden="true"></span>
+          <h1>聖母醫院</h1>
+          <p>生死交關，有我們在。</p>
+          <div><a class="btn" href="#injury">傷勢處置教學</a><a class="btn ghost" href="#staff">認識醫護團隊</a></div>
+        </div>
+        <div class="hero-art"><img src="images/banner.jpg" alt="浮生若夢 Fleeting City"></div>
       </div>
+
+      <h2 class="title">服務項目</h2>
       <div class="entries">
+        <div><strong>急救處置</strong>院外除顫、止血與燒燙傷降溫，穩定傷患後送回院內。</div>
+        <div><strong>院內治療</strong>手術、縫合、固定與各類傷勢的完整處置。</div>
+        <div><strong>救護車出勤</strong>現場接送傷患，以擔架安全轉運回院。</div>
+      </div>
+
+      <h2 class="title">院內專區</h2>
+      <div class="entries">
+        <a href="#ambulance"><strong>救護車・擔架教學</strong>取還車點、按鍵操作與擔架步驟</a>
         <a href="#injury"><strong>傷勢處置教學</strong>處置順序、所需物資與教學影片</a>
-        <a href="#staff"><strong>員工名冊</strong>認識我們的醫護團隊</a>
+        <a href="#staff"><strong>員工名冊</strong>翻牌查看角色與主播</a>
         <a href="#handbook"><strong>員工手冊</strong>院內人員專用，需輸入密碼</a>
       </div>
     </section>
@@ -112,6 +126,42 @@
       </details>
     </section>
 
+    <section v-if="page==='ambulance'">
+      <h2>救護車取車點／還車點</h2>
+      <div class="shots">
+        <figure v-for="p in ambulance.spots" :key="p[1]">
+          <figcaption>{{ p[0] }}</figcaption>
+          <a :href="'images/ambulance/'+p[1]+'.jpg'" target="_blank"><img :src="'images/ambulance/'+p[1]+'.jpg'" :alt="p[0]"></a>
+        </figure>
+      </div>
+      <h2>車輛操作按鍵</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>按鍵</th><th>功能</th><th>說明</th></tr></thead>
+          <tbody><tr v-for="k in ambulance.keys" :key="k[0]"><td><kbd>{{ k[0] }}</kbd></td><td>{{ k[1] }}</td><td>{{ k[2] }}</td></tr></tbody>
+        </table>
+      </div>
+      <h2>擔架教學</h2>
+      <div class="shots">
+        <figure v-for="(t,i) in ambulance.steps" :key="i">
+          <figcaption><b>步驟 {{ i+1 }}</b>{{ t }}</figcaption>
+          <a :href="'images/ambulance/s'+(i+1)+'.jpg'" target="_blank"><img :src="'images/ambulance/s'+(i+1)+'.jpg'" :alt="t" loading="lazy"></a>
+        </figure>
+      </div>
+      <p class="warn">擔架使用完畢，務必回到車子後面，使用「歸還擔架」。</p>
+      <h2>教學影片</h2>
+      <div class="shots">
+        <div v-for="v in ambulance.videos" :key="v.label">
+          <h3>{{ v.label }}</h3>
+          <div class="video">
+            <iframe v-if="v.url" :src="embed(v.url)" :title="v.label" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <span v-else>影片預留位置<br>在 js/data.js 填入 YouTube 連結</span>
+          </div>
+          <p v-if="v.url"><a :href="v.url" target="_blank" rel="noopener">在 YouTube 觀看</a></p>
+        </div>
+      </div>
+    </section>
+
     <section v-if="page==='staff'">
       <p>點一下卡片翻面，查看主播資訊。</p>
       <input v-model.trim="q" type="search" placeholder="搜尋角色、主播或職稱" aria-label="搜尋員工">
@@ -135,6 +185,7 @@
       <div v-if="!filtered.length" class="empty">找不到符合的員工，請換個關鍵字。</div>
     </section>
   </main>
+  <footer>© 2026 浮生若夢 版權所有<br>製作人：暈船仔丨小翔丨</footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
 <script src="js/data.js"></script>

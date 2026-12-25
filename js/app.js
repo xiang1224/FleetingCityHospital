@@ -2,7 +2,7 @@ const { createApp, ref, reactive, computed } = Vue;
 
 createApp({
   setup() {
-    const pages = { home:'首頁', handbook:'員工手冊', injury:'傷勢處置教學', staff:'員工名冊' };
+    const pages = { home:'首頁', handbook:'員工手冊', injury:'傷勢處置教學', ambulance:'救護車・擔架教學', staff:'員工名冊' };
     const read = () => (Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'home');
     const page = ref(read());
     addEventListener('hashchange', () => { page.value = read(); scrollTo(0, 0); });
@@ -44,7 +44,27 @@ createApp({
     const filtered = computed(() => staff.filter(s =>
       (s.name + s.title + s.streamer).toLowerCase().includes(q.value.toLowerCase())));
 
-    return { pages, page, docUrl, openUrl, password, error, busy, unlock, lock, items: ITEMS, injuries: INJURIES,
+    return { ambulance: AMBULANCE, pages, page, docUrl, openUrl, password, error, busy, unlock, lock, items: ITEMS, injuries: INJURIES,
              current, total, embed, q, flipped, filtered };
   }
 }).mount('#app');
+
+// 點圖片放大（全站共用）
+const zoom = document.createElement('dialog');
+zoom.className = 'zoom';
+zoom.innerHTML = '<img alt=""><button type="button" aria-label="關閉">✕ 關閉</button>';
+document.body.append(zoom);
+zoom.addEventListener('click', () => zoom.close());
+
+document.addEventListener('click', e => {
+  const img = e.target.closest('main img') || e.target.closest('main a')?.querySelector('img');
+  // 首頁主管卡片之類的站內連結維持原本跳頁
+  if (!img || img.closest('a[href^="#"]')) return;
+  e.preventDefault();
+  e.stopPropagation(); // 避免員工卡片跟著翻面
+  const big = zoom.querySelector('img');
+  big.src = img.currentSrc || img.src;
+  big.alt = img.alt;
+  big.style.width = `min(92vw, ${Math.max(img.naturalWidth * 2, 480)}px)`;
+  zoom.showModal();
+}, true);
