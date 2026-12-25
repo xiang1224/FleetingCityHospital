@@ -52,7 +52,7 @@ const STAFF = [
   { name:'符小苗', title:'住院醫師', photo:'', streamer:'福喵', streamerPhoto:'', live:'' },
   { name:'辰星陳', title:'實習醫師', photo:'', streamer:'咩喜', streamerPhoto:'', live:'' },
   { name:'颯堤·楓斯諾嵐', title:'實習醫師', photo:'', streamer:'颯颯嵐', streamerPhoto:'', live:'' },
-  { name:'捏噗/菲涅普', title:'實習醫師', photo:'', streamer:'捏噗', streamerPhoto:'', live:'' },
+  { name: '捏噗/菲涅普', title: '實習醫師', photo: 'images/staff/999-2.jpg', streamer: '捏噗', streamerPhoto: 'images/staff/999-1.png', live:'https://www.twitch.tv/neputw' },
   { name:'薄荷巧克力', title:'實習醫師', photo:'', streamer:'薄荷巧克力', streamerPhoto:'', live:'' },
   { name:'彼彼幸', title:'實習醫師', photo:'', streamer:'彼岸幸', streamerPhoto:'', live:'' }
 ];
