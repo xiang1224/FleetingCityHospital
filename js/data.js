@@ -23,7 +23,7 @@ const INJURIES = [
     { name: '確認為骨折', items: ['splint', 'painkiller'], note: '夾板即第一步已上的夾板。' }]
   },
   {
-    name: '燒燙傷', items: ['saline', 'burn'], note: '院外僅可降溫，其餘（含敷料）須在院內處置。',
+    name: '燒燙傷', graphic: true, items: ['saline', 'burn'], note: '院外僅可降溫，其餘（含敷料）須在院內處置。',
     videos: [{ label: '現場處置', url: 'https://youtu.be/naGAcidpLrc' },
     { label: '手術處置', url: 'https://youtu.be/b5UxRO5kGRg' }]
   },
@@ -34,7 +34,7 @@ const INJURIES = [
     results: [{ name: '第二步：手術（僅限院內）', items: ['bandage', 'firstaid'] }]
   },
   { name: '內傷（腹部）', items: ['io', 'pelvic', 'saline'], note: '危重傷勢。僅限院內處置。', video: 'https://youtu.be/NRyPv9GzeEs' },
-  { name: '溺水未遂', items: ['oxygen'], note: '僅限院內處置。', video: 'https://youtu.be/Bam9Tbbhl8E' }
+  { name: '溺水未遂', graphic: true, items: ['oxygen'], note: '僅限院內處置。', video: 'https://youtu.be/Bam9Tbbhl8E' }
 ];
 
 // 照片放在 images/staff/，欄位填 'images/staff/檔名.jpg'

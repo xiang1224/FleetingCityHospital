@@ -74,10 +74,11 @@
         <p><b>院外可處置：僅限除顫、止血、燒燙傷降溫。</b><br>其餘處置一律送回院內進行。</p>
       </div>
       <div class="tabs">
-        <button v-for="x in injuries" :key="x.name" :class="{on:current===x}" :aria-pressed="current===x" @click="current=x">{{ x.name }}</button>
+        <button v-for="x in injuries" :key="x.name" :class="{on:current===x}" :aria-pressed="current===x" @click="current=x">{{ x.name }}<span v-if="x.graphic" class="tag">⚠ 擬真畫面</span></button>
       </div>
       <article class="chart">
-        <h2>{{ current.name }}</h2>
+        <h2>{{ current.name }} <span v-if="current.graphic" class="tag">⚠ 擬真畫面</span></h2>
+        <p v-if="current.graphic" class="warn">內容警告：此傷勢的畫面與音效較為擬真，可能令人不適，請斟酌參與。</p>
         <p v-if="current.note" class="note">{{ current.note }}</p>
         <h3>{{ current.first || '所需物資' }}</h3>
         <div class="needs">

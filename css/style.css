@@ -92,3 +92,4 @@ main img{cursor:zoom-in}
 .zoom::backdrop{background:#000d}
 .zoom img{display:block;max-height:84vh;object-fit:contain;margin:auto;border-radius:6px}
 .zoom button{margin-top:10px}
+.tag{display:inline-block;margin-left:8px;padding:0 6px;border-radius:4px;background:#b3362b;color:#fff;font:700 .75rem/1.6 "Noto Sans TC",sans-serif;vertical-align:middle}
