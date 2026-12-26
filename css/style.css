@@ -93,3 +93,11 @@ main img{cursor:zoom-in}
 .zoom img{display:block;max-height:84vh;object-fit:contain;margin:auto;border-radius:6px}
 .zoom button{margin-top:10px}
 .tag{display:inline-block;margin-left:8px;padding:0 6px;border-radius:4px;background:#b3362b;color:#fff;font:700 .75rem/1.6 "Noto Sans TC",sans-serif;vertical-align:middle}
+.tour{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:start}
+.tour-player{position:sticky;top:90px}
+.tour h2{margin:0 0 8px}
+.timeline{list-style:none;padding:0;margin:0 0 20px}
+.timeline button{display:flex;gap:12px;width:100%;text-align:left;margin-bottom:6px}
+.timeline time{color:var(--gold);font-variant-numeric:tabular-nums}
+.timeline button.on{border-color:var(--gold);background:#4a3418}
+@media(max-width:860px){.tour{grid-template-columns:1fr}.tour-player{position:sticky;top:0;z-index:4;background:var(--bg)}header:has(~main .tour){position:static}}

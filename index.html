@@ -40,6 +40,7 @@
 
       <h2 class="title">院內專區</h2>
       <div class="entries">
+        <a href="#tour"><strong>環境介紹</strong>A、B 棟各處位置導覽影片</a>
         <a href="#ambulance"><strong>救護車・擔架教學</strong>取還車點、按鍵操作與擔架步驟</a>
         <a href="#injury"><strong>傷勢處置教學</strong>處置順序、所需物資與教學影片</a>
         <a href="#staff"><strong>員工名冊</strong>翻牌查看角色與主播</a>
@@ -159,6 +160,28 @@
             <span v-else>影片預留位置<br>在 js/data.js 填入 YouTube 連結</span>
           </div>
           <p v-if="v.url"><a :href="v.url" target="_blank" rel="noopener">在 YouTube 觀看</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="page==='tour'">
+      <p>點地點或時間，影片會跳到該段播放。</p>
+      <div class="tour">
+        <div class="tour-player" ref="player">
+          <div class="video">
+            <iframe :src="tourSrc" :key="plays" title="環境介紹影片" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p><a :href="'https://youtu.be/'+tour.video+(start ? '?t='+start : '')" target="_blank" rel="noopener">在 YouTube 觀看</a></p>
+        </div>
+        <div>
+          <template v-for="a in tour.areas" :key="a.name">
+            <h2>{{ a.name }}</h2>
+            <ol class="timeline">
+              <li v-for="s in a.spots" :key="s[1]">
+                <button :class="{on:start===seconds(s[1])}" @click="seek(s[1])"><time>{{ s[1] }}</time>{{ s[0] }}</button>
+              </li>
+            </ol>
+          </template>
         </div>
       </div>
     </section>

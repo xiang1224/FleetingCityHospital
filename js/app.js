@@ -2,7 +2,7 @@ const { createApp, ref, reactive, computed } = Vue;
 
 createApp({
   setup() {
-    const pages = { home:'首頁', handbook:'員工手冊', injury:'傷勢處置教學', ambulance:'救護車・擔架教學', staff:'員工名冊' };
+    const pages = { home:'首頁', tour:'環境介紹', handbook:'員工手冊', injury:'傷勢處置教學', ambulance:'救護車・擔架教學', staff:'員工名冊' };
     const read = () => (Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'home');
     const page = ref(read());
     addEventListener('hashchange', () => { page.value = read(); scrollTo(0, 0); });
@@ -38,13 +38,23 @@ createApp({
       return m ? `https://www.youtube.com/embed/${m[1]}` : url;
     };
 
+    // 環境介紹：點時間軸就從該秒數重新載入播放器
+    const start = ref(null), plays = ref(0), player = ref(null);
+    const seconds = t => t.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
+    const tourSrc = computed(() => `https://www.youtube.com/embed/${TOUR.video}` +
+      (start.value === null ? '' : `?start=${start.value}&autoplay=1`));
+    const seek = t => {
+      start.value = seconds(t); plays.value++;
+      player.value.scrollIntoView({ block:'nearest', behavior:'smooth' });
+    };
+
     const q = ref('');
     const flipped = reactive({});
     const staff = STAFF.map((s, i) => ({ ...s, id: i }));
     const filtered = computed(() => staff.filter(s =>
       (s.name + s.title + s.streamer).toLowerCase().includes(q.value.toLowerCase())));
 
-    return { ambulance: AMBULANCE, pages, page, docUrl, openUrl, password, error, busy, unlock, lock, items: ITEMS, injuries: INJURIES,
+    return { tour: TOUR, start, plays, player, seconds, tourSrc, seek, ambulance: AMBULANCE, pages, page, docUrl, openUrl, password, error, busy, unlock, lock, items: ITEMS, injuries: INJURIES,
              current, total, embed, q, flipped, filtered };
   }
 }).mount('#app');
