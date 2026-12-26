@@ -209,6 +209,28 @@
       <div v-if="!filtered.length" class="empty">找不到符合的員工，請換個關鍵字。</div>
     </section>
   </main>
+
+  <aside v-if="calcOpen" id="calc" class="calc" aria-label="收費計算機">
+    <div class="calc-head"><strong>收費計算機</strong><button @click="calcOpen=false" aria-label="關閉">✕</button></div>
+    <div class="calc-body">
+      <p class="note">備註：以第一眼看到的傷勢為主。</p>
+      <label>就醫方式
+        <select v-model.number="fare">
+          <option v-for="t in price.transport" :key="t[0]" :value="t[1]">{{ t[0] }}（${{ t[1] }}）</option>
+        </select>
+      </label>
+      <template v-for="g in [['傷勢（部位數）', price.injuries, '／部位'], ['住院（天數）', price.wards, '／天']]" :key="g[0]">
+        <h3>{{ g[0] }}</h3>
+        <div v-for="x in g[1]" :key="x.name" class="row">
+          <span>{{ x.name }}<small>${{ x.price }}{{ x.name==='溺水' ? '／次' : g[2] }}<template v-if="x.full">，{{ x.max }} 部位全傷加收 ${{ x.full }}</template></small></span>
+          <input type="number" inputmode="numeric" min="0" :max="x.max" placeholder="0" :value="counts[x.name] || ''" @input="setCount(x,$event)" @focus="$event.target.select()" :aria-label="x.name+'數量'">
+          <b>${{ bill(x).toLocaleString() }}</b>
+        </div>
+      </template>
+    </div>
+    <div class="calc-foot"><span>總金額</span><strong aria-live="polite">${{ sum.toLocaleString() }}</strong><button @click="reset">清除</button></div>
+  </aside>
+  <button class="fab" @click="calcOpen=!calcOpen" :aria-expanded="calcOpen" aria-controls="calc">💰 計算機</button>
   <footer>© 2026 浮生若夢 版權所有<br>製作人：暈船仔丨小翔丨</footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>

@@ -48,13 +48,29 @@ createApp({
       player.value.scrollIntoView({ block:'nearest', behavior:'smooth' });
     };
 
+    // 收費計算機
+    const calcOpen = ref(false), fare = ref(PRICE.transport[0][1]), counts = reactive({});
+    const bill = x => {
+      const n = counts[x.name] || 0;
+      return n * x.price + (x.full && n === x.max ? x.full : 0);
+    };
+    const sum = computed(() => fare.value + [...PRICE.injuries, ...PRICE.wards].reduce((t, x) => t + bill(x), 0));
+    // 超過上限自動改成上限，負數與小數不採計
+    const setCount = (x, e) => {
+      const n = Math.min(x.max, Math.max(0, Math.floor(Number(e.target.value) || 0)));
+      counts[x.name] = n;
+      if (e.target.value !== '') e.target.value = n;
+    };
+    const reset = () => { fare.value = PRICE.transport[0][1]; Object.keys(counts).forEach(k => delete counts[k]); };
+    addEventListener('keydown', e => { if (e.key === 'Escape') calcOpen.value = false; });
+
     const q = ref('');
     const flipped = reactive({});
     const staff = STAFF.map((s, i) => ({ ...s, id: i }));
     const filtered = computed(() => staff.filter(s =>
       (s.name + s.title + s.streamer).toLowerCase().includes(q.value.toLowerCase())));
 
-    return { tour: TOUR, start, plays, player, seconds, tourSrc, seek, ambulance: AMBULANCE, pages, page, docUrl, openUrl, password, error, busy, unlock, lock, items: ITEMS, injuries: INJURIES,
+    return { price: PRICE, calcOpen, fare, counts, bill, sum, setCount, reset, tour: TOUR, start, plays, player, seconds, tourSrc, seek, ambulance: AMBULANCE, pages, page, docUrl, openUrl, password, error, busy, unlock, lock, items: ITEMS, injuries: INJURIES,
              current, total, embed, q, flipped, filtered };
   }
 }).mount('#app');

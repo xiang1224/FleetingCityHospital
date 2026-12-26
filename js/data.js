@@ -80,3 +80,15 @@ const TOUR = {
       ['歸還救護車','06:54'], ['備用槍傷＋燒燙傷手術台','07:12'] ] }
   ]
 };
+
+// 收費表（計算機用）
+const PRICE = {
+  transport:[ ['自行就醫',500], ['市區救護車',800], ['中部救護車',1000], ['北部救護車',1200] ],
+  // max 可選部位數；full 為 max 個部位全傷時的加收金額
+  injuries:[ { name:'挫傷', price:100, max:8, full:1000 }, { name:'疑似骨折', price:200, max:8, full:1000 },
+             { name:'撕裂傷', price:150, max:8, full:1000 }, { name:'槍傷', price:300, max:8, full:1000 },
+             { name:'內傷', price:500, max:2, full:0 }, { name:'燒燙傷', price:500, max:8, full:1000 },
+             { name:'溺水', price:5000, max:1, full:0 } ],
+  // 住院：每天金額
+  wards:[ { name:'大眾病房', price:1000, max:99 }, { name:'加護病房', price:2000, max:99 }, { name:'單人病房', price:3000, max:99 } ]
+};
