@@ -83,12 +83,14 @@ const TOUR = {
 
 // 收費表（計算機用）
 const PRICE = {
-  transport:[ ['自行就醫',500], ['市區救護車',800], ['中部救護車',1000], ['北部救護車',1200] ],
+  transport:[ ['自行就醫',5000], ['市區救護車',8000], ['中部救護車',10000], ['北部救護車',12000] ],
   // max 可選部位數；full 為 max 個部位全傷時的加收金額
-  injuries:[ { name:'挫傷', price:100, max:8, full:1000 }, { name:'疑似骨折', price:200, max:8, full:1000 },
-             { name:'撕裂傷', price:150, max:8, full:1000 }, { name:'槍傷', price:300, max:8, full:1000 },
-             { name:'內傷', price:500, max:2, full:0 }, { name:'燒燙傷', price:500, max:8, full:1000 },
-             { name:'溺水', price:5000, max:1, full:0 } ],
+  injuries:[ { name:'挫傷', price:1000, max:8, full:1000 }, { name:'疑似骨折', price:2000, max:8, full:1000 },
+             { name:'撕裂傷', price:1500, max:8, full:1000 }, { name:'槍傷', price:3000, max:8, full:1000 },
+             { name:'內傷', price:5000, max:2, full:1000 }, { name:'燒燙傷', price:5000, max:8, full:1000 },
+             { name:'溺水', price:50000, max:1, full:0 } ],
+  // 藥單處方簽：固定金額
+  prescription:{ name:'處方簽', note:'止痛藥 3 顆', price:3000, max:1 },
   // 住院：每天金額
-  wards:[ { name:'大眾病房', price:1000, max:99 }, { name:'加護病房', price:2000, max:99 }, { name:'單人病房', price:3000, max:99 } ]
+  wards:[ { name:'大眾病房', price:10000, max:99 }, { name:'加護病房', price:20000, max:99 }, { name:'單人病房', price:30000, max:99 } ]
 };

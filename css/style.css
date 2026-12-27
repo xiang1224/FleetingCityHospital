@@ -115,3 +115,6 @@ main img{cursor:zoom-in}
 .calc-foot strong{margin-right:auto;font-size:1.6rem;color:var(--gold-light)}
 footer{padding-bottom:88px}
 .row input{width:100%;margin:0;padding:4px 6px;text-align:center;font-size:16px}
+.rx{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.rx input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
+.rx b{margin-left:auto}

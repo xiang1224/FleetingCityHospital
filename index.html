@@ -219,6 +219,12 @@
           <option v-for="t in price.transport" :key="t[0]" :value="t[1]">{{ t[0] }}（${{ t[1] }}）</option>
         </select>
       </label>
+      <h3>藥單</h3>
+      <label class="rx">
+        <input type="checkbox" :checked="counts[price.prescription.name]===1" @change="counts[price.prescription.name]=$event.target.checked ? 1 : 0">
+        <span>開立{{ price.prescription.name }}（{{ price.prescription.note }}）</span>
+        <b>${{ price.prescription.price }}</b>
+      </label>
       <template v-for="g in [['傷勢（部位數）', price.injuries, '／部位'], ['住院（天數）', price.wards, '／天']]" :key="g[0]">
         <h3>{{ g[0] }}</h3>
         <div v-for="x in g[1]" :key="x.name" class="row">

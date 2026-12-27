@@ -2,7 +2,7 @@ const { createApp, ref, reactive, computed } = Vue;
 
 createApp({
   setup() {
-    const pages = { home: '首頁', tour: '環境介紹', injury: '傷勢處置教學', ambulance: '救護車・擔架教學', staff: '員工名冊', handbook: '員工手冊' };
+    const pages = { home:'首頁', tour:'環境介紹', handbook:'員工手冊', injury:'傷勢處置教學', ambulance:'救護車・擔架教學', staff:'員工名冊' };
     const read = () => (Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'home');
     const page = ref(read());
     addEventListener('hashchange', () => { page.value = read(); scrollTo(0, 0); });
@@ -54,7 +54,7 @@ createApp({
       const n = counts[x.name] || 0;
       return n * x.price + (x.full && n === x.max ? x.full : 0);
     };
-    const sum = computed(() => fare.value + [...PRICE.injuries, ...PRICE.wards].reduce((t, x) => t + bill(x), 0));
+    const sum = computed(() => fare.value + [...PRICE.injuries, PRICE.prescription, ...PRICE.wards].reduce((t, x) => t + bill(x), 0));
     // 超過上限自動改成上限，負數與小數不採計
     const setCount = (x, e) => {
       const n = Math.min(x.max, Math.max(0, Math.floor(Number(e.target.value) || 0)));
