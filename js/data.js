@@ -50,7 +50,7 @@ const STAFF = [
   { name:'露羽咪', title:'住院醫師', photo:'', streamer:'猫羽鳴咪', streamerPhoto:'', live:'' },
   { name:'花丸丸', title:'住院醫師', photo:'', streamer:'花丸', streamerPhoto:'', live:'' },
   { name:'符小苗', title:'住院醫師', photo:'', streamer:'福喵', streamerPhoto:'', live:'' },
-  { name:'辰星陳', title:'實習醫師', photo:'', streamer:'咩喜', streamerPhoto:'', live:'' },
+  { name: '辰星陳', title: '實習醫師', photo: 'images/staff/998-2.png', streamer: '咩喜', streamerPhoto: 'images/staff/998-1.png', live:'https://www.twitch.tv/maruboshi9118' },
   { name:'颯堤·楓斯諾嵐', title:'實習醫師', photo:'', streamer:'颯颯嵐', streamerPhoto:'', live:'' },
   { name: '捏噗/菲涅普', title: '實習醫師', photo: 'images/staff/999-2.jpg', streamer: '捏噗', streamerPhoto: 'images/staff/999-1.png', live:'https://www.twitch.tv/neputw' },
   { name:'薄荷巧克力', title:'實習醫師', photo:'', streamer:'薄荷巧克力', streamerPhoto:'', live:'' },
