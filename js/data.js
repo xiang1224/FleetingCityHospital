@@ -42,18 +42,17 @@ const STAFF = [
   { name: '林葯良', title: '院長', photo: 'images/staff/901-2.png', streamer: '梁良', streamerPhoto: 'images/staff/901-1.png', live:'https://www.twitch.tv/liangxliang' },
   { name: '黃曉翔', title: '副院長', photo:'images/staff/920-2.png', streamer:'小翔', streamerPhoto:'images/staff/920-1.png', live:'https://www.twitch.tv/capricornxiang' },
   { name:'白宇玥', title:'主治醫師', photo:'', streamer:'杯玥', streamerPhoto:'', live:'' },
-  { name:'（角色名未填）', title:'主治醫師', photo:'', streamer:'奈離', streamerPhoto:'', live:'' },
-  { name:'林欣妮', title:'主治醫師', photo:'', streamer:'和澄欣倪', streamerPhoto:'', live:'' },
+  { name: '林欣妮', title: '主治醫師', photo: 'images/staff/907-2.png', streamer: '和澄欣倪', streamerPhoto: 'images/staff/907-1.jpg', live:'https://www.twitch.tv/kazumisinni' },
   { name:'雪花奈', title:'主治醫師', photo:'', streamer:'雪奈', streamerPhoto:'', live:'' },
-  { name:'諾亞爾', title:'主治醫師', photo:'', streamer:'蓮諾', streamerPhoto:'', live:'' },
-  { name:'夏羽', title:'主治醫師', photo:'', streamer:'丸餃', streamerPhoto:'', live:'' },
+  { name: '夏羽', title: '主治醫師', photo: 'images/staff/987-2.png', streamer: '丸餃', streamerPhoto: 'images/staff/987-1.png', live:'https://www.twitch.tv/beixin0123' },
   { name:'露羽咪', title:'住院醫師', photo:'', streamer:'猫羽鳴咪', streamerPhoto:'', live:'' },
   { name:'花丸丸', title:'住院醫師', photo:'', streamer:'花丸', streamerPhoto:'', live:'' },
-  { name:'符小苗', title:'住院醫師', photo:'', streamer:'福喵', streamerPhoto:'', live:'' },
+  { name: '符小苗', title: '住院醫師', photo: 'images/staff/922-2.png', streamer: '福喵', streamerPhoto: 'images/staff/922-1.jpg', live:'https://www.twitch.tv/funv_mom' },
+  { name: '奈心離', title:'住院醫師', photo:'', streamer:'奈離', streamerPhoto:'', live:'' },
+  { name: '諾亞爾', title: '實習醫師', photo: 'images/staff/977-2.png', streamer: '蓮諾', streamerPhoto: 'images/staff/977-1.webp', live:'https://www.youtube.com/@rennoslashie' },
   { name: '辰星陳', title: '實習醫師', photo: 'images/staff/998-2.png', streamer: '咩喜', streamerPhoto: 'images/staff/998-1.png', live:'https://www.twitch.tv/maruboshi9118' },
   { name:'颯堤·楓斯諾嵐', title:'實習醫師', photo:'', streamer:'颯颯嵐', streamerPhoto:'', live:'' },
   { name: '捏噗/菲涅普', title: '實習醫師', photo: 'images/staff/999-2.jpg', streamer: '捏噗', streamerPhoto: 'images/staff/999-1.png', live:'https://www.twitch.tv/neputw' },
-  { name:'薄荷巧克力', title:'實習醫師', photo:'', streamer:'薄荷巧克力', streamerPhoto:'', live:'' },
   { name:'彼彼幸', title:'實習醫師', photo:'', streamer:'彼岸幸', streamerPhoto:'', live:'' }
 ];
 
